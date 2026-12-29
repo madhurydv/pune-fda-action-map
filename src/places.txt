@@ -1,0 +1,128 @@
+Win Win Bites|Katraj||E|S||bu
+Dream Bakers|Katraj||B|S||bu
+Baker's Pride|Ambegaon Budruk||B|S||bu
+SK Bakers|Ambegaon Budruk||B|S||bu
+Subhedar Biryani|Chakan||E|S||bu
+Raw Rips Enterprises|Bibwewadi||O|S||bu
+Hotel Shauryawada|Lonavala||E|S||bu
+Chop C 99|Lohegaon|Govind Chowpati|E|S|Synthetic colours used in food|f15
+99 Rotiwala|Mundhwa||E|S|Fly infestation, artificial colours, uncovered food|f15
+Bakers Bite|Kondhwa|NIBM Road|B|S||f15
+Crown Burgers|Ambegaon Budruk||E|S|Cockroaches, veg and non-veg prepared together|f15
+Delhiwala Dairy and Sweets|Ganesh Peth||B|S|Grease and food residue, signs of pests|f15
+Delhiwala Dairy|Ganesh Peth||B|S|Making food on a retail-only licence, hygiene problems|f15
+Hotel Atithi Pure Veg|Vadgaon Budruk||E|S|Expired paneer and spices, mouldy vegetables, cockroaches|f15
+Philly Bites|Camp||E|S|Poor meat storage, toilet beside the kitchen|f10
+Raju Uncle Ke Chhole Bhature|Dhankawadi|Bharati Vidyapeeth|E|S|Rodent droppings, overheated oil reused|f15
+Shreyas Retail|Fursungi|Bhekrai Nagar|G|S|Damaged milk packets, cold-room faults|f15
+Spicy Crew Caterers|Lohegaon|Porwal Road|O|R|Uncovered food in a dirty fridge, veg and non-veg mixed|f15
+The Burger Byte Cafe|FC Road|Dnyaneshwar Paduka Chowk|E|S|Raw and cooked food mixed, poor temperature control|f15
+Cakezone Foodtech|Vadgaon Sheri||B|S|Cockroach infestation, dirty cake section|f10
+Curefoods India|Vadgaon Sheri|Delivery kitchen|E|S|Severe cockroach infestation, dirty kitchen|f10
+Hotel Mangalmurti|Chakan||E|S|Artificial colours in food|f10
+Hotel Sagar (Branch No. 2)|Charholi Budruk||E|C|No pest control, spoiled food, poor drainage. Inspected after a customer complaint|frat
+Hotel Shri Bholenath|Pune Station|Sassoon Road|E|S|Artificial colours, inadequate pest control, open drains|f10
+Millet Express Foods|Vadgaon Sheri||E|S|Severe cockroach infestation, unhygienic conditions|f10
+Sarathi Pure Veg|Fursungi|Pune-Saswad Road|E|S|Expired milk and meat products, live cockroaches, rodent droppings|f10
+Stone Bar and Kitchen|Koregaon Park|Ghorpadi|E|S|Expired milk and meat products, cockroaches, rodent droppings|f10
+The Greenroof Restaurant|Vadgaon Budruk|Manikbaug|E|S|Severe cockroach infestation, rodent droppings, poor food storage|f10
+Wow! Momo|Hinjawadi|Phase 2|E|S|Heavy cockroach infestation|f15
+Chilapi Hotel|Warje||E|S||m8
+Hotel Hemant Garden|Alephata|Junnar taluka|E|S||fms
+L7 Club & Lounge|Koregaon Park||E|S|Live cockroaches, expired food|m8
+Maysa House|Koregaon Park||E|S|Live cockroaches, expired food|m8
+Pathan Lazeez Biryani|Erandwane||E|S||m8
+Pioneer Foodworks|Baner||E|S||m8
+Poona Gaon Restaurant|Bhavani Peth||E|S||m8
+Hotel Jagdamba|Wakad||E|S||m8
+Mankar Dosa and Fast Food|Chikhali|Dehu-Alandi Road|E|S||m8
+Hotel Aamantran|Sangvi|Navi Sangvi|E|S||p6
+Hotel Gandharva Pure Veg|Khed||E|S||p6
+Jyoti Restaurant|Kondhwa||E|S||p6
+New Zaika Restaurant|Lohegaon||E|S||p6
+Wadeshwar|Aundh|Westend Mall branch|E|S||p6
+Cafe Tunes (The Burger Barn Cafe)|Camp|MG Road|E|S|Synthetic colours|f8
+Firoz Caterers|Kondhwa|NIBM|O|S|Synthetic colours|f8
+Grand Dilli Darbar|Camp||E|S||f8
+Mahadev Foods|Hadapsar|Sasane Nagar|E|S||f8
+Metro Restaurant|Pune Station||E|S|Synthetic colours, excess MSG|f8
+Raje Chinese Fast Food and Juice Bar|Camp|Babajan Chowk|E|S|Synthetic colours|f8
+Sahana Veg Restaurant|Camp|East Street|E|S|Synthetic colours|f8
+Shivay Corner|Pune Station||E|S|Synthetic colours|f8
+Basilica Hotel|Lonavala|Old Mumbai-Pune Highway|E|S|Expired cheese and bread, leaking raw chicken|flon
+Rhythm Lonavala|Lonavala|Tungarli|E|S|Cockroaches near fridges, no pest-control records|flon
+The Fern Hotel|Lonavala||E|S|Expired food colours, cockroaches|flon
+The Orchid Hotel|Lonavala|Valvan|E|S|Expired milk, raw and cooked food stored together|flon
+A-1 Sandwich|Khau Galli||E|N|No valid licence|etv
+Classic Club Sandwich|Khau Galli||E|N|No valid licence|etv
+Let's Barbeque|Khau Galli||E|N|No valid licence|etv
+Shri Krishna Chhole Bhature|Khau Galli||E|N|No valid licence|etv
+Shri Krishna Chowpatty|Khau Galli||E|N|No valid licence|etv
+Hotel Vaishali|FC Road||E|S|Scored 58 of 98 after a notice in June|fvai
+Roopali Restaurant|FC Road||E|S|Kitchen open to dust and insects|fvai
+Bandhan Sweet|Punawale||B|N|No valid licence or registration|f51
+Bandhan Sweets|Ravet|Shinde Vasti|B|N|No manufacturing licence|f51
+Ruchi Misthan Bhandar|Dapodi||B|N|No valid licence or registration|f51
+HNG Hospitality|Kothrud||E|S||f961
+Hotel Sonai|Uruli Devachi||E|S||f961
+Khan E Khas|Kondhwa||E|S||f961
+Killa Hotel|Wagholi||E|S||f961
+The Cozy Cafe|Vadgaon Budruk|Sinhagad College Road|E|S||f961
+The Dragon Table Chinese|Warje|Warje-Malwadi|E|S||f961
+Domino's Pizza|Warje||E|S||f961
+Dadus Food|Balewadi||E|S||f28
+Jai Malhar Bakery|Sangvi||B|S||f28
+Hotel New Nityanand and Ice Cream|Dimbhe|Ambegaon taluka|E|S||m41
+Rangla Punjab|Pashan|Sutarwadi|E|S||fran
+The New Poona Club|Camp||E|S|Live cockroaches, rat droppings|fpc
+Jaslok Sweets|Mohammadwadi||B|S||f76
+New Punam Sweets|Shirur|Nirman Plaza|B|S||f76
+Raj Sweets|Hadapsar||B|S||f76
+Tulsi Sweets|Hadapsar|Gadital|B|S||f76
+Sairat Biryani|Koregaon Park||E|S||fsai
+Saber Restaurant|Lonavala||E|S||fsai
+Morya Misal|Warje||E|S|Artificial colouring, expired products|one
+Ambrosios (Shrinath Food Corner)|Hinjawadi||E|S|Expired food, cockroaches|mbab
+Baba's Kitchen (company canteen)|Marunji||O|S|Food colours, cockroaches and other insects|mbab
+KFC storage unit (Sapphire Foods)|Bavdhan|Chandni Chowk|O|N|Storage unit not listed on its licence, faulty cooling|mbab
+Dhamnath Doodh Shitikaran Kendra|Loni (Ambegaon)|Milk chilling centre|O|S||hos
+Om Sai Ram Milk and Milk Products|Khed||O|S||hos
+Blinkit|Narhe|Sinhagad Road|G|S||m16
+Blinkit|Bhavani Peth|Timber Market|G|S||m16
+Burger King|Camp|East Street|E|S||m16
+Hotel Chul Mutton|Lohegaon||E|S||m16
+JBM Hospitality (bank canteen)|Wanowrie||O|N|Operating without the required licence|m16
+Simply South|Bhosari||E|S||m16
+Hotel Sayaji (Fortune Enterprises)|Lonavala||E|S||m16
+Marakesh Ventures|Sahakarnagar|Parvati|O|S||m12
+New Maharashtra Bakers|Ambegaon Budruk||B|S||m12
+The Muscle Foods|Bibwewadi||B|S||m12
+Huma Bakery|Pimpri-Chinchwad|Ganeshnagar|B|S||m12
+The Lotus Resort|Lonavala|Morave|E|S||m12
+Blinkit|Viman Nagar||G|S||f21
+Hina Bakery|Sinhagad Road||B|S||f21
+Hotel Laxman|Erandwane|Prabhat Road|E|S||f21
+Indian Bakery|Narhe||B|S||f21
+Madhav Biryani|Mundhwa||E|S||f21
+Madina Family Restaurant|Bhavani Peth||E|S||f21
+Punjabi Chef|Mundhwa||E|S||f21
+Hotel Lokpriya|Market Yard||E|S||m22
+Jai Sadguru Irani Chaha and Snacks Centre|Market Yard||E|S||m22
+Tony Da Dhaba|Kamshet||E|S||m22
+Foclo Technology|Bavdhan||O|S||m22
+Joker Hospitality|Balewadi||E|S||m22
+K.M. Foods|Khed|Bhamburwadi|O|S||m22
+Red & Hues|Kalyani Nagar||E|S||m22
+Ashok Bar and Restaurant|Somwar Peth||E|S||m10
+Bikange Biryani|Baner||E|S||m10
+Golden Bakery|Kondhwa||B|S||m10
+Golden Majestic Bakery|Yewalewadi||B|S||m10
+Star Catering Services|Mangalwar Peth||O|S||m10
+Barkat Biryani House|Wagholi||E|S||f7
+Crown Bakers|Sinhagad Road||B|S||f7
+Hotel Grand Purandar|Sinhagad Road||E|S||f7
+National 360|Bavdhan||E|S||f7
+Royal Biryani House|Wagholi||E|S||f7
+Hotel Surabhi|Nigdi|Telco Road|E|S||f15
+Sri Sairat Biryani|Akurdi||E|R||f15
+Hotel Kasturi|Talawade|Triveninagar|E|S|Food prepared in very unhygienic conditions|f10

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pune FDA action map</title>
+<meta name="description" content="An illustrated, explorable map of news reports about Maharashtra FDA action on food businesses in Pune district. Pune floats as a colourful island in a bowl of curry, and each reported action is a cartoon food character you can tap for the outlet, date and link. Has a short guided tour, search, a full list and a corrections route. Independent, not an FDA site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Modak&display=swap">
+<style>
+:root{--ink:#2B1320;--cream:#FFF6E3;--curry:#E4572E;--red:#C81D3C;--sun:#FFC531;--blue:#2F6FD0}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--curry);color:var(--ink);color-scheme:light;font:500 17px/1.4 "Baloo 2",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit;font-weight:700}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas.hot{cursor:pointer}
+.pill{min-height:46px;padding:2px 20px;border:2.5px solid var(--ink);border-radius:30px;background:#fff;font-weight:700;box-shadow:0 4px 0 var(--ink)}
+.pill:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.pill.go{background:var(--sun)}
+#brand{position:fixed;left:18px;top:12px;pointer-events:none;max-width:60vw}
+#brand h1{font:400 clamp(30px,4.2vw,54px)/.92 Modak,"Baloo 2",sans-serif;color:var(--cream);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;letter-spacing:.01em}
+#brand p{font-weight:700;font-size:15px;color:var(--cream);margin:6px 0 0 3px;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+#menu{position:fixed;right:18px;top:16px;display:flex;gap:10px}
+#zoom{position:fixed;right:18px;bottom:22px;display:grid;gap:8px}#zoom button{width:48px;padding:0;font-size:24px;line-height:1}
+.card{position:fixed;background:var(--cream);border:3px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink);padding:18px 22px 20px}
+#tour{left:50%;bottom:28px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));text-align:center}
+#tour h2{font-weight:800;font-size:29px;line-height:1.05;margin-bottom:6px}
+#tour .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
+#pick{left:18px;bottom:24px;width:min(390px,calc(100vw - 24px))}
+#pick .hd{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center}
+#pick canvas{position:static;width:92px;height:92px;cursor:default}
+#pick h2{font-size:24px;line-height:1.08;font-weight:800;overflow-wrap:anywhere;padding-right:26px}
+.st{display:inline-block;border:2px solid var(--ink);border-radius:14px;padding:0 11px;font-weight:700;font-size:15px}
+.S,.R{background:var(--sun)}.C{background:var(--red);color:#fff}.N{background:var(--blue);color:#fff}
+#pick .by{font-size:17px;line-height:1.3;margin:8px 0}#pick .why{font-weight:600;font-size:17px;line-height:1.3;margin:8px 0 4px}#pick .now{font-size:15px;line-height:1.3}#pick .up{font-weight:800;margin-top:8px}.lk{display:flex;flex-wrap:wrap;gap:0 18px;font-size:16px}.lk a{padding:7px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:15px;font-weight:600}.nav .pill{min-height:44px;padding:0 15px}
+.x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;font-weight:700}
+#side{position:fixed;right:0;top:0;bottom:0;width:min(430px,100vw);background:var(--cream);border-left:3px solid var(--ink);display:flex;flex-direction:column}
+#side>div{overflow-y:auto;padding:0 20px 30px;flex:1}#side header{padding:16px 20px 12px}
+#side h2{font:400 32px/1 Modak,"Baloo 2",sans-serif;margin-bottom:12px}
+#q,#type{width:100%;height:48px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:0 14px;font-size:17px;font-weight:600}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.f button{min-height:44px;border:2.5px solid var(--ink);border-radius:22px;background:#fff;padding:0 13px;font-weight:700;font-size:15px}
+.f [aria-pressed=true]{background:var(--ink);color:#fff}.res{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-top:10px;min-height:30px}
+#clear{border:0;background:none;text-decoration:underline;font-weight:700;min-height:44px}
+#list button{width:100%;text-align:left;border:0;border-top:2px solid #ECD9B4;background:none;padding:10px 0;display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;align-items:center}
+#list button:hover{background:#FFE9B8}#list img{width:50px;height:50px}#list b{display:block;font-size:18px;line-height:1.15;font-weight:800;overflow-wrap:anywhere}#list small{font-size:15px;line-height:1.3;display:block}
+#about p{margin-bottom:12px}
+[hidden]{display:none!important}
+@media(max-width:640px){#brand{left:14px;top:12px}#menu{right:12px;top:12px;gap:7px}#menu .pill{padding:0 13px;min-height:44px}#brand{max-width:46vw}#zoom{display:none}#pick{left:12px;bottom:14px}.card{padding:14px 18px 18px}#tour{bottom:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="Illustrated map of Pune with one food character per reported action. Use the List button for the same entries as text."></canvas>
+<div id="brand"><h1>Pune FDA action map</h1><p>Madhur made this</p></div>
+<nav id="menu"><button class="pill" id="bl">List</button><button class="pill" id="ba">About</button></nav>
+<div id="zoom"><button class="pill" id="zi" aria-label="Zoom in">+</button><button class="pill" id="zo" aria-label="Zoom out">&minus;</button></div>
+<section class="card" id="tour" aria-live="polite"><h2 id="tt">__N__ reported FDA actions</h2><p id="tp">Each character is a food business in Pune district that a news outlet reported the Maharashtra FDA had suspended, cancelled or stopped, July to December 2026. It is a record of past action, not of how a place is today.</p>
+<div class="row"><button class="pill go" id="tn">Start the tour</button><button class="pill" id="ts">Just explore</button></div></section>
+<section class="card" id="pick" aria-live="polite" hidden></section>
+<aside id="side" hidden><button class="x" id="sx" aria-label="Close">&times;</button>
+<header id="lh"><h2>Find a report</h2><input id="q" type="search" placeholder="Name or area" aria-label="Search by name or area" autocomplete="off"><div class="f" id="tabs" role="group" aria-label="Filter by status"></div>
+<select id="type" aria-label="Type of business"><option value="">All types</option><option value="E">Eateries</option><option value="B">Bakeries and sweets</option><option value="G">Grocery apps</option><option value="O">Caterers and suppliers</option></select>
+<div class="res"><span id="count" aria-live="polite"></span><button id="clear" hidden>Clear filters</button></div></header>
+<div id="lb"><ul id="list"></ul></div>
+<div id="about" hidden><h2 style="margin-top:22px">About this map</h2>
+<p><b>What it is.</b> A map of news reports about action taken by the Maharashtra FDA against food businesses in Pune district. Every entry names the outlet that reported it, with a date and a link. It is independent and not affiliated with the FDA or FSSAI.</p>
+<p><b>What it isn't.</b> It is not a rating, a warning or advice on where to eat. It records what was reported at the time. Current status has not been checked, and a licence may have been restored since.</p>
+<p id="fix"><b>Corrections.</b> If an entry is wrong or out of date, email <a href="mailto:madydvmail@gmail.com?subject=Correction">madydvmail@gmail.com</a> or <a href="https://github.com/madhurydv/pune-fda-action-map/issues/new?title=Correction">open an issue on GitHub</a>. On evidence, such as a restoration letter, an FDA or court order or a corrected news report, the entry will be corrected, marked with the update or removed.</p>
+<p><b>Dates.</b> The date is the one shown on the article, which may be when it was last updated. Where that wasn't available, the inspection or action date in the report is shown and labelled.</p>
+<p><b>No FDA order numbers.</b> No public list of the orders was found, so entries rest on news reports, not on the orders themselves.</p>
+<p><b>Only the named branch is meant.</b> An entry for one outlet says nothing about others in the same chain, or about other businesses with a similar name.</p>
+<p><b>Characters mark the area, not the building.</b> They are shuffled to fit around their area. Towns outside the city are drawn as islands and are not to scale. Khau Galli is also an island, because the report doesn't say which street it means.</p>
+<p><b>The drawings are decoration.</b> The food is guessed from each name or type of business. A cockroach or rat appears only where the report mentions one.</p>
+<p><b>Not being listed means nothing either way.</b> Many places haven't been inspected or reported, and many reported actions aren't on this map.</p>
+<p>Leads came from India Food Network's <a href="https://foodsafety.indiafoodnetwork.in/">Food Safety Watch</a>. Ward outlines, simplified: <a href="https://github.com/datameet/Municipal_Spatial_Data">DataMeet</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/in/">CC BY-SA 2.5 India</a>. Format inspired by The Pudding's <a href="https://pudding.cool/2026/02/happy-map/">Happy map</a>; the drawings here are original.</p></div></aside>
+<script>{
+// D rows: name, area, detail, type, action, reason, source key, optional update. S: outlet, date, what the date is, link
+const D=__D__,S=__S__,A=__A__,W=__W__,ISL=__I__,LAND=__L__;
+const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const INK='#2B1320',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const P=(lon,lat)=>[(lon-73.85)*2800,-(lat-18.555)*2953];
+const ST={S:'Licence suspended',R:'Registration suspended',C:'Registration cancelled',N:'Ordered to stop'},kind=r=>r[4]==='R'?'S':r[4];
+const day=s=>{const[y,m,d]=s.split('-');return+d+' '+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m-1]+' '+y};
+const rep=r=>{const s=S[r[6]];return`Reported by ${s[0]}, ${s[2]?s[2]+' dated ':''}${day(s[1])}`};
+const where=r=>[r[2],r[1]].filter(Boolean).join(', ')||'Area not given';
+
+// ---- Characters: a body, a face for the status, two legs ----
+const p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,o=(x,y,a,b,f,k='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${k}/>`,bx=(x,y,w,h,r,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,n='stroke="none"';
+const BODY={
+thali:[o(32,32,23,22,'#C9D3DB')+o(32,32,18,17,'#F2F5F6')+o(22,23,6,5.5,'#E4572E')+o(35,20,6,5.5,'#FFC531')+o(45,28,5.5,5.5,'#6BBF59'),31,38],
+bowl:[p('M9 28h46c0 17-10 25-23 25S9 45 9 28z','#5B8DEF')+o(32,28,23,8,'#E4572E')+o(24,27,4,2.5,'#FFC531',n)+o(38,29,5,2.5,'#FFE9B8',n)+o(33,25,3,1.8,'#6BBF59',n),32,43],
+handi:[p('M18 18Q32-2 46 18z','#FFE08A')+o(28,12,2,1.3,'#E4572E',n)+o(36,13,2,1.3,'#6BBF59',n)+o(32,37,22,17,'#C4622F')+bx(15,16,34,8,4,'#E08A52'),32,38],
+pizza:[p('M9 17Q32 5 55 17L32 57z','#FFD253')+p('M7 18Q32 3 57 18Q58 11 53 9Q32-1 11 9Q6 11 7 18z','#D98A3D')+o(21,24,4,4,'#D8344A')+o(43,24,4,4,'#D8344A')+o(32,48,3,3,'#D8344A'),32,33],
+burger:[bx(11,42,42,12,6,'#E9A04B')+bx(9,35,46,9,4,'#7A3E22')+p('M8 32q4 7 8 2t8 2 8-1 8 1 8-1 8-3z','#7ACB5A')+p('M9 32Q9 9 32 9T55 32z','#F0B25C')+o(23,16,1.6,1,'#FFF6E3',n)+o(41,16,1.6,1,'#FFF6E3',n)+o(32,13,1.6,1,'#FFF6E3',n),32,24],
+vada:[bx(11,42,42,12,6,'#F3C98B')+o(32,37,20,9,'#FFB020')+p('M10 32Q10 13 32 13T54 32z','#F3C98B')+p('M50 14Q60 8 57 22Q54 20 50 20z','#4FAE46'),32,25],
+momo:[p('M9 45Q5 24 32 11Q59 24 55 45Q32 58 9 45z','#FFF3DF')+p('M32 11Q24 20 21 27M32 11Q31 20 31 25M32 11Q40 20 43 27','none'),32,41],
+dosa:[p('M4 41L50 15Q61 20 59 32L16 55Q5 53 4 41z','#E9A04B')+p('M50 15Q46 26 59 32','#C97F31')+p('M14 38l22-12','none','stroke-width="1.5"'),29,41],
+bread:[p('M9 27Q5 12 21 13H43Q59 12 55 27Q54 31 51 31V54H13V31Q10 31 9 27z','#C97F31')+p('M15 27Q12 18 22 18H42Q52 18 49 27L47 29V50H17V29z','#FFE2AD',n),32,38],
+ladoo:[o(32,34,21,20,'#FFB020')+[[20,24],[30,18],[42,22],[48,34],[17,38],[26,50],[41,49]].map(a=>o(a[0],a[1],2,1.6,'#E4572E',n)).join(''),32,36],
+noodle:[p('M17 24q2-14 8-6t7-6 8 6 8-2-1 10z','#FFD98A')+p('M12 23h40l-6 32H18z','#fff')+p('M13 27h38l-1.5 7h-35z','#D8344A',n),32,43],
+juice:[p('M38 22L45 4','none','stroke-width="4"')+p('M16 16h32l-5 39H21z','#EAF7FF')+p('M18 24h28l-4 29H22z','#FF8C42',n)+o(46,16,7,7,'#FFD253'),32,39],
+cup:[p('M44 28q14-1 12 10t-14 9','none','stroke-width="4"')+p('M10 20h36v22q0 12-12 12H22Q10 54 10 42z','#7ED0C9')+o(28,20,18,5,'#8A4B2A'),28,37],
+sand:[p('M32 9L59 47H5z','#FFE2AD')+bx(6,46,52,4,2,'#D8344A')+p('M5 49q4 6 9 1t9 1 9-1 9 1 9-1 9-1v5H5z','#7ACB5A'),32,36],
+milk:[p('M16 26L25 10H41L48 26V55H16z','#fff')+p('M16 26H48','none')+p('M17 27h30v7H17z','#5B8DEF',n)+bx(24,6,18,6,2,'#5B8DEF'),32,43],
+bag:[p('M22 24Q20 6 27 8M40 24Q48 6 42 8','none','stroke-width="4"')+p('M33 22Q34 5 40 12Q42 16 40 24z','#7ACB5A')+p('M12 21h40l3 34H9z','#E8B878')+p('M12 21l5 5 5-5 5 5 5-5 5 5 5-5 5 5 5-5','none'),32,41],
+pot:[bx(3,30,9,6,3,'#8996A3')+bx(52,30,9,6,3,'#8996A3')+bx(10,23,44,31,8,'#B9C5CF')+p('M9 24Q32 8 55 24z','#DCE4EA')+o(32,13,4,3.5,'#E4572E'),32,39],
+mug:[p('M44 26q13 0 12 11t-13 10','none','stroke-width="4"')+bx(11,18,34,37,5,'#FFC531')+p('M9 22q-3-10 8-9 4-8 12-3 9-5 12 3 9 0 6 9-4 6-9 1-5 6-11 1-6 5-10 0-6 3-8-2z','#fff'),28,40]};
+BODY.roti=[o(32,33,22,21,'#F3CF95')+[[20,22,4,3],[43,20,3.5,2.6],[48,38,3,3.6],[17,40,3,2.4],[36,14,2.6,1.6]].map(a=>o(a[0],a[1],a[2],a[3],'#B9743A',n)).join(''),32,35];
+BODY.samosa=[p('M32 8Q36 8 57 45Q59 54 50 54H14Q5 54 7 45Q28 8 32 8z','#E9A04B')+p('M32 9Q27 26 12 52M50 20q5 4 7 10-6-1-9-5','none','stroke-width="1.8"')+p('M50 20q8 2 8 10-7-2-8-10z','#6BBF59'),33,39];
+const RULE=[[/biryani|zaika|darbar/i,'handi'],[/pizza|cubanos/i,'pizza'],[/burger|philly/i,'burger'],[/momo/i,'momo'],[/dosa|idli|south|madras|vaishali|roopali|wadeshwar|udupi/i,'dosa'],[/vada|misal|bhurji/i,'vada'],[/chinese|dragon/i,'noodle'],[/juice|sharbat/i,'juice'],[/sandwich/i,'sand'],[/cafe|coffee|chaha|bistro/i,'cup'],[/doodh|dairy|milk/i,'milk'],[/bar\b|lounge|club/i,'mug'],[/sweet|misthan|cakezone/i,'ladoo'],[/baker|bakery/i,'bread'],[/chaat|pavbhaji|curry|bengali|mutton|chhole|paratha/i,'bowl']];
+const look=r=>r[3]==='G'?'bag':(RULE.find(x=>x[0].test(r[0]))||[0,r[3]==='B'?'ladoo':r[3]==='O'?'pot':['thali','roti','samosa','bowl'][r[0].length%4]])[1];
+const FACE={S:(x,y)=>o(x-7,y-3,3.2,3.6,'#fff','stroke-width="1.6"')+o(x+7,y-3,3.2,3.6,'#fff','stroke-width="1.6"')+o(x-6.3,y-2,1.5,1.7,INK,n)+o(x+7.7,y-2,1.5,1.7,INK,n)+p(`M${x-6} ${y+6}q2-3 4 0t4 0 4 0`,'none','stroke-width="2"')+o(x-12,y+3,2.6,1.7,'#8FC75A',n)+o(x+12,y+3,2.6,1.7,'#8FC75A',n),
+C:(x,y)=>p(`M${x-10} ${y-6}l6 6m0-6l-6 6M${x+4} ${y-6}l6 6m0-6l-6 6M${x-4} ${y+7}q4-5 8 0`,'none','stroke-width="2.4"'),
+N:(x,y)=>p(`M${x-10} ${y-3}h6M${x+4} ${y-3}h6M${x-4} ${y+5}h8`,'none','stroke-width="2.6"')+p(`M${x-11} ${y-9}l7 2M${x+11} ${y-9}l-7 2`,'none','stroke-width="1.8"')};
+const wrap=(s,w=64,h=66)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w*3}" height="${h*3}" viewBox="0 0 ${w} ${h}"><g stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${s}</g></svg>`);
+const face=(k,s)=>wrap(p('M25 50v11h-4M39 50v11h4','none','stroke-width="3"')+BODY[k][0]+FACE[s](BODY[k][1],BODY[k][2]));
+const ROACH=wrap(p('M7 9L2 5M7 14H1M8 19l-5 4M17 9l5-4M17 14h6M16 19l5 4M10 5Q8 1 4 1M14 5q2-4 6-4','none','stroke-width="1.5"')+o(12,14,5.5,8.5,'#8A3B1C')+p('M12 9v13','none','stroke-width="1.3"')+o(12,6,3.4,2.6,'#5E2512'),24,28);
+const RAT=wrap(p('M30 18q9 1 8-8','none','stroke-width="2"')+p('M3 18Q6 6 20 7T32 20Q18 24 3 18z','#8E8794')+o(13,8,3.4,3.4,'#F2A7B5')+o(8,14,1.2,1.2,INK,n)+o(3,18,1.6,1.4,'#F2A7B5',n),40,26);
+const img={},load=(k,u)=>new Promise(r=>{const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);img[k]=c;const s=document.createElement('canvas');s.width=i.width/4;s.height=i.height/4;const q=s.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(c,0,0,s.width,s.height);img[k+'_']=s;r()};i.onerror=r;i.src=u});
+
+// ---- Layout: gather each place round its area, then push overlaps apart ----
+const spot=a=>ISL[a]||P(A[a][1],A[a][0]),group={};
+const C=D.map((r,i)=>{const g=group[r[1]]??={a:r[1],m:[],isl:r[1] in ISL};const k=g.m.length,[x,y]=spot(r[1]),t=k*2.4,d=14*Math.sqrt(k);
+const c={r,i,x:x+Math.cos(t)*d,y:y+Math.sin(t)*d,ox:x,oy:y,k:look(r),s:kind(r),ph:rnd()*6.3,bug:/cockroach/i.test(r[5]),rat:/rodent|\brat\b/i.test(r[5]),g};g.m.push(c);return c});
+for(let q=0;q<260;q++){for(const c of C){c.x+=(c.ox-c.x)*.012;c.y+=(c.oy-c.y)*.012}
+for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const a=C[i],b=C[j],dx=b.x-a.x||.1,dy=b.y-a.y||.1,d=Math.hypot(dx,dy),m=a.g===b.g?28:32;if(d<m){const u=(m-d)/2/d;a.x-=dx*u;a.y-=dy*u;b.x+=dx*u;b.y+=dy*u}}}
+C.sort((a,b)=>a.y-b.y);
+for(const g of Object.values(group)){g.x=g.m.reduce((t,c)=>t+c.x,0)/g.m.length;g.y=Math.min(...g.m.map(c=>c.y))-22;g.cy=g.m.reduce((t,c)=>t+c.y,0)/g.m.length;g.n=g.a||'Area not named'}
+
+// ---- Land ----
+const poly=(pts,f=q=>q)=>{const t=new Path2D;pts.forEach((q,i)=>{const[x,y]=f(q);i?t.lineTo(x,y):t.moveTo(x,y)});t.closePath();return t};
+const land=poly(LAND);
+const REG=[['Pimpri-Chinchwad',73.80,18.645,'#8FDDB8'],['Baner and Aundh',73.785,18.555,'#FFA3BD'],['Kothrud and Warje',73.795,18.497,'#BBA8F5'],['Old city and Camp',73.862,18.517,'#FFE27A'],['Viman Nagar and Kharadi',73.93,18.575,'#8FCFF5'],['Hadapsar and Mundhwa',73.945,18.50,'#C6E86E'],['Kondhwa',73.90,18.455,'#7FD8D4'],['Katraj and Sinhagad Road',73.835,18.445,'#FFC2E2']].map(([t,a,b,c])=>({t,p:P(a,b),c}));
+const wards=W.features.map(f=>{const t=new Path2D;let sx=0,sy=0,k=0;for(const[r]of f.geometry.coordinates){t.addPath(poly(r,q=>P(q[0],q[1])));for(const q of r){const z=P(q[0],q[1]);sx+=z[0];sy+=z[1];k++}}
+const m=[sx/k,sy/k],pc=f.properties.name.startsWith('PCMC'),z=pc?REG[0]:REG.slice(1).reduce((a,b)=>Math.hypot(a.p[0]-m[0],a.p[1]-m[1])<Math.hypot(b.p[0]-m[0],b.p[1]-m[1])?a:b);return{t,c:z.c,l:rnd()*.22}});
+const blobs=Object.values(group).filter(g=>g.isl).map(g=>{const cx=g.x,cy=g.cy,R=Math.max(...g.m.map(c=>Math.hypot(c.x-cx,c.y-cy)))+30,a=rnd()*6,t=new Path2D;for(let i=0;i<=40;i++){const k=i/40*Math.PI*2,q=R*(1+.07*Math.sin(3*k+a)+.05*Math.sin(5*k+a*2)),x=cx+Math.cos(k)*q*1.08,y=cy+4+Math.sin(k)*q;i?t.lineTo(x,y):t.moveTo(x,y)}t.closePath();return t});
+const bits=Array.from({length:260},()=>({x:(rnd()-.5)*2600,y:(rnd()-.5)*2200,k:rnd(),a:rnd()*6.3,z:.7+rnd()*.9}));
+
+// ---- View ----
+const cv=$('c'),g=cv.getContext('2d');let VW=0,VH=0,R=1,v={x:0,y:-40,s:.5},anim=null,hover=null,sel=null,step=0,ready=false,area=null,status='',star=null;
+const LIM=[-760,760,-760,520];
+const minS=()=>Math.min(VW/1480,VH/1250)*.9,clamp=()=>{v.s=Math.min(5,Math.max(minS()*.75,v.s));v.x=Math.min(LIM[1],Math.max(LIM[0],v.x));v.y=Math.min(LIM[3],Math.max(LIM[2],v.y))};
+const hit=(r,skip)=>{const q=$('q').value.trim().toLowerCase(),t=$('type').value;return(!t||r[3]===t)&&(skip||!status||kind(r)===status)&&(area===null||r[1]===area)&&(!q||(r[0]+' '+r[2]+' '+r[1]).toLowerCase().includes(q))};
+const size=()=>Math.max(31*v.s,VW<640?12:18);
+const sx=x=>(x-v.x)*v.s+VW/2,sy=y=>(y-v.y)*v.s+VH/2;
+function text(t,x,y,f,fill,line,lw){g.font=f;g.lineJoin='round';g.lineWidth=lw;g.strokeStyle=line;g.strokeText(t,x,y);g.fillStyle=fill;g.fillText(t,x,y)}
+function paint(T){
+g.setTransform(R,0,0,R,0,0);g.fillStyle='#E4572E';g.fillRect(0,0,VW,VH);
+g.setTransform(R*v.s,0,0,R*v.s,R*(VW/2-v.x*v.s),R*(VH/2-v.y*v.s));
+for(const b of bits){const x=sx(b.x),y=sy(b.y);if(x<-40||y<-40||x>VW+40||y>VH+40)continue;g.save();g.translate(b.x+(still?0:Math.sin(T/2600+b.a)*5),b.y);g.rotate(b.a);g.scale(b.z,b.z);
+if(b.k<.55){g.fillStyle='#F2793F';g.beginPath();g.arc(0,0,9+b.k*14,0,7);g.fill();g.fillStyle='#FBA45F';g.beginPath();g.arc(-3,-3,3+b.k*3,0,7);g.fill()}
+else if(b.k<.8){g.fillStyle='#4E8F3A';for(const q of[-.9,0,.9]){g.beginPath();g.ellipse(Math.sin(q)*7,-Math.cos(q)*7,4,6.5,q,0,7);g.fill()}g.strokeStyle='#4E8F3A';g.lineWidth=1.8;g.beginPath();g.moveTo(0,0);g.lineTo(0,11);g.stroke()}
+else{g.fillStyle='#6B2416';g.beginPath();g.arc(0,0,2.6,0,7);g.arc(9,4,2.2,0,7);g.fill()}g.restore()}
+g.lineJoin='round';
+const all=[land,...blobs];
+g.save();g.translate(0,20);g.fillStyle='#A8371A';for(const t of all)g.fill(t);g.restore();
+const edge=Math.min(4,6/v.s);g.strokeStyle='#F78B52';g.lineWidth=20;for(const t of all)g.stroke(t);
+g.save();g.translate(0,12);g.fillStyle='#B9803F';g.strokeStyle=INK;g.lineWidth=edge;for(const t of all){g.fill(t);g.stroke(t)}g.restore();
+g.fillStyle='#FBE7BD';g.lineWidth=edge;g.strokeStyle=INK;for(const t of all){g.fill(t);g.stroke(t)}
+g.lineWidth=Math.min(2,1.4/v.s);for(const w of wards){g.fillStyle=w.c;g.fill(w.t);g.globalAlpha=w.l;g.fillStyle='#fff';g.fill(w.t);g.globalAlpha=1;g.strokeStyle='rgba(255,255,255,.85)';g.stroke(w.t)}
+g.setTransform(R,0,0,R,0,0);g.imageSmoothingQuality='high';g.textAlign='center';g.textBaseline='middle';
+const z=size(),big=v.s<1.25;
+for(const c of C){const x=sx(c.x),y=sy(c.y);if(x<-z*2||y<-z*2||x>VW+z*2||y>VH+z*2||!ready)continue;const on=hit(c.r)&&(!star||star(c)),h=c===hover||c===sel,b=still||!on?0:Math.sin(T/420+c.ph),q=z*(h?1.4:1);
+g.globalAlpha=on?1:.16;
+if(c===sel){g.fillStyle='#fff';g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.ellipse(x,y+q*.42,q*.62,q*.24,0,0,7);g.fill();g.stroke()}
+else{g.fillStyle='rgba(43,19,32,.22)';g.beginPath();g.ellipse(x,y+q*.47,q*.36,q*.1,0,0,7);g.fill()}
+g.save();g.translate(x,y+q*.5);g.rotate(b*.05);g.scale(1+b*.025,1-b*.035);g.drawImage(img[c.k+c.s+(q*R<56?'_':'')],-q/2,-q*1.03,q,q*1.03);g.restore();
+if(on&&z>22){const w=still?c.ph:T/900+c.ph;
+if(c.bug){g.save();g.translate(x+q*.5+Math.cos(w)*q*.12,y+q*.36+Math.sin(w*1.3)*q*.1);g.rotate(w%6.3);g.drawImage(img.roach,-q*.14,-q*.165,q*.28,q*.33);g.restore()}
+if(c.rat)g.drawImage(img.rat,x-q*.78+(still?0:Math.sin(w)*q*.05),y+q*.2,q*.48,q*.31)}
+g.globalAlpha=1}
+// Labels: district names from afar, area names up close
+const box=[],put=(t,x,y,f,h,fill,line,lw)=>{g.font=f;const w=g.measureText(t).width/2+3;if(box.some(b=>x-w<b[2]&&x+w>b[0]&&y-h/2<b[3]&&y+h/2>b[1]))return;box.push([x-w,y-h/2,x+w,y+h/2]);text(t,x,y,f,fill,line,lw);return w};
+labels.length=0;const fs=VW<640?14:16;
+if(big&&VW>=640&&v.s>.45)for(const r of REG){const f=Math.max(16,Math.min(26,28*v.s));put(r.t,sx(r.p[0]),sy(r.p[1]),`${f}px Modak,"Baloo 2"`,f,'#fff',INK,6)}
+for(const o of Object.values(group).sort((a,b)=>b.m.length-a.m.length)){if(big&&!o.isl)continue;if(big&&VW<640&&v.s<.4&&o.m.length<8)continue;const f=`800 ${fs}px "Baloo 2"`;g.font=f;const hw=g.measureText(o.n).width/2,X=sx(o.x);if(X<-200||X>VW+200)continue;
+// Try above and below the group, then beside each member, and keep the first spot that covers no character
+const tries=[[X,sy(o.y)-(z>31*v.s?z*.4:0)-4],[X,sy(Math.max(...o.m.map(c=>c.y)))+z*.5+12],...o.m.flatMap(c=>[[sx(c.x),sy(c.y)-z*.55-9],[sx(c.x),sy(c.y)+z*.5+12]])];
+const at=tries.find(([x,y])=>!C.some(c=>Math.abs(sx(c.x)-x)<hw+z*.4&&Math.abs(sy(c.y)-y)<z*.42+8))||(o.isl||o.m.length>4?tries[0]:0);if(!at)continue;
+const w=put(o.n,at[0],at[1],f,fs+3,INK,'#FFF6E3',5);if(w)labels.push([at[0]-w,at[1]-14,at[0]+w,at[1]+14,o])}
+}
+const labels=[];
+let last=0,dirty=true;function loop(T){requestAnimationFrame(loop);
+if(anim){const k=still?1:Math.min(1,(T-anim.t)/anim.d),q=k<.5?4*k**3:1-(-2*k+2)**3/2,s=Math.exp(Math.log(anim.a.s)+(Math.log(anim.b.s)-Math.log(anim.a.s))*q);v={x:anim.a.x+(anim.b.x-anim.a.x)*q,y:anim.a.y+(anim.b.y-anim.a.y)*q,s};dirty=true;if(k===1)anim=null}
+if(dirty||(!still&&T-last>33)){last=T;dirty=false;paint(T)}}
+// Fly so the target clears the open card
+function fly(x,y,s,d=1100){const wide=VW>=900,side=!$('side').hidden&&wide?215:0,up=!$('tour').hidden||(!$('pick').hidden&&!wide)?VH*.16:0;anim={t:performance.now(),d,a:{...v},b:{x:x+side/s,y:y+up/s,s}}}
+const home=d=>{const h=$('tour').hidden?0:$('tour').offsetHeight,s=Math.min(VW/(VW<640?1080:1400),(VH-h)/1190);anim={t:performance.now(),d,a:{...v},b:{x:-20,y:-80+h*.46/s,s}}};
+function fit(){VW=innerWidth;VH=innerHeight;R=Math.min(2,devicePixelRatio||1);cv.width=VW*R;cv.height=VH*R;clamp();dirty=true}
+
+// ---- Card, tour, list ----
+const fix=r=>'mailto:madydvmail@gmail.com?subject='+encodeURIComponent('Correction: '+r[0]+(r[1]?', '+r[1]:''))+'&body='+encodeURIComponent('What is wrong or has changed?\n\nLink or document that shows it:\n');
+function show(c,go){sel=c;const r=c.r,s=S[r[6]],m=c.g.m,i=m.indexOf(c);endTour();if(VW<900)$('side').hidden=true;
+$('pick').innerHTML=`<button class="x" aria-label="Close">&times;</button><div class="hd"><canvas width="192" height="198"></canvas><div><h2>${e(r[0])}</h2><p>${e(where(r))}</p></div></div><p class="by"><a href="${e(s[3])}">${e(rep(r))}</a></p><p><span class="st ${r[4]}">${ST[r[4]]}</span></p>${r[7]?`<p class="up">Update: ${e(r[7])}</p>`:''}<p class="why">${r[5]?'The report says: '+e(r[5][0].toLowerCase()+r[5].slice(1)):'The report gives no details for this outlet'}.</p><p class="now">Current status not checked. It may have been restored since.</p><p class="lk"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[0]+' '+where(r).replace('Area not given','')+' Pune')}">Google Maps</a><a href="${fix(r)}">Report a mistake</a></p><p class="now">Or write to madydvmail@gmail.com</p>${m.length>1?`<div class="nav"><button class="pill" data-d="-1" aria-label="Previous here">&larr;</button><span>${i+1} of ${m.length} ${r[1]?'in '+e(r[1]):'with no area named'}</span><button class="pill" data-d="1" aria-label="Next here">&rarr;</button></div>`:''}`;
+$('pick').hidden=false;$('pick').querySelector('canvas').getContext('2d').drawImage(img[c.k+c.s],0,0);
+$('pick').onclick=x=>{const b=x.target.closest('button');if(!b)return;if(b.dataset.d)show(m[(i+ +b.dataset.d+m.length)%m.length],1);else{sel=null;$('pick').hidden=true;dirty=true}};
+if(go)fly(c.x,c.y,Math.max(v.s,VW<640?2.2:2.6),800);dirty=true}
+const count=f=>D.filter(f).length,at=a=>group[a],top=Object.values(group).filter(o=>o.a&&!o.isl).sort((a,b)=>b.m.length-a.m.length)[0],bugs=C.filter(c=>c.bug).length,out=c=>c.g.isl&&c.g.a!=='Khau Galli',far=C.filter(out);
+const TOUR=[null,
+[`${top.a} has the most reports`,`${top.m.length} of the reported actions name a place here. More reports can simply mean more inspections.`,()=>fly(top.x,top.cy,VW<640?2.4:3.2,1700)],
+['What the roaches mean',`A cockroach is drawn beside a character only when the report mentioned one. That is ${bugs} of ${D.length} entries.`,()=>{const q=at('Vadgaon Sheri');fly(q.x,q.cy,VW<640?3:4,1700)}],
+['The islands are out of town',`${far.length} entries are outside the city, and ${at('Lonavala').m.length} of those are in Lonavala. The islands show rough direction, not distance.`,()=>{const q=at('Lonavala');fly(q.x,q.cy,VW<640?1.7:2.2,1700)}],
+['Your turn','Tap any character to see who reported it and when. Status can change after a report, and nothing here says how a place is today.',()=>home(1700)]];
+function tour(i){if(i>=TOUR.length)return endTour();step=i;star=[0,c=>c.g===top,c=>c.bug,out,0][i]||null;const[t,x,f]=TOUR[i];$('tt').textContent=t;$('tp').textContent=x;$('tn').textContent=i===TOUR.length-1?'Explore':'Next';$('ts').hidden=i===TOUR.length-1;$('ts').textContent='Skip tour';f()}
+function endTour(){$('tour').hidden=true;star=null}
+$('tn').onclick=()=>tour(step+1);$('ts').onclick=()=>{endTour();home(900)};
+function draw(){const L=C.filter(c=>hit(c.r)).sort((a,b)=>a.i-b.i);
+$('tabs').innerHTML=[['','All'],['S','Suspended'],['C','Cancelled'],['N','Stopped']].map(([k,t])=>`<button data-s="${k}" aria-pressed="${k===status}">${t} ${count(r=>hit(r,1)&&(!k||kind(r)===k))}</button>`).join('');
+$('count').textContent=L.length+(L.length===1?' place':' places')+(area!==null?(area?' in '+area:' with no area named'):'');$('clear').hidden=!(status||area!==null||$('q').value||$('type').value);
+$('list').innerHTML=L.map(c=>`<li><button data-i="${c.i}"><img alt="" src="${face(c.k,c.s)}" loading="lazy"><span><b>${e(c.r[0])}</b><small>${e(where(c.r))}</small><small>${ST[c.r[4]]}${c.r[7]?'. Update: '+e(c.r[7]):''}</small><small>${e(rep(c.r))}</small></span></button></li>`).join('')||'<li>No reported action matches. That doesn\'t mean a place passed or failed anything.</li>';dirty=true}
+function side(m){const same=!$('side').hidden&&$('about').hidden===(m==='list');$('side').hidden=same;if(same)return;endTour();if(VW<900)$('pick').hidden=true;$('about').hidden=m==='list';$('lh').hidden=$('lb').hidden=m!=='list';if(m==='list')draw()}
+$('bl').onclick=()=>side('list');$('ba').onclick=()=>side('about');$('sx').onclick=()=>{$('side').hidden=true};
+$('q').oninput=()=>{area=null;draw()};$('type').onchange=draw;
+$('tabs').onclick=x=>{const b=x.target.closest('button');if(b){status=b.dataset.s;draw();$('tabs').querySelector('[aria-pressed=true]').focus()}};
+$('clear').onclick=()=>{status='';area=null;$('q').value='';$('type').value='';draw()};
+$('list').onclick=x=>{const b=x.target.closest('button');if(b)show(C.find(c=>c.i===+b.dataset.i),1)};
+
+// ---- Pointer, wheel, keys ----
+const pts=new Map;let moved=0,gap=0;
+const find=(x,y)=>{const z=size();let best=null,d=Math.max(z*.6,16);for(const c of C){const q=Math.hypot(sx(c.x)-x,sy(c.y)-y);if(q<d){d=q;best=c}}return best};
+const label=(x,y)=>labels.find(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]);
+const zoom=(f,x=VW/2,y=VH/2)=>{anim=null;const wx=(x-VW/2)/v.s+v.x,wy=(y-VH/2)/v.s+v.y;v.s*=f;clamp();v.x=wx-(x-VW/2)/v.s;v.y=wy-(y-VH/2)/v.s;clamp();dirty=true};
+cv.onpointerdown=x=>{cv.setPointerCapture(x.pointerId);pts.set(x.pointerId,[x.clientX,x.clientY]);if(pts.size===1)moved=0;gap=0;anim=null};
+cv.onpointermove=x=>{const q=pts.get(x.pointerId);if(!q){hover=find(x.clientX,x.clientY);cv.classList.toggle('hot',!!hover||!!label(x.clientX,x.clientY));dirty=true;return}
+const dx=x.clientX-q[0],dy=x.clientY-q[1];moved+=Math.abs(dx)+Math.abs(dy);pts.set(x.pointerId,[x.clientX,x.clientY]);
+if(pts.size===1){v.x-=dx/v.s;v.y-=dy/v.s;clamp()}else{const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom(d/gap,(a[0]+b[0])/2,(a[1]+b[1])/2);gap=d;v.x-=dx/2/v.s;v.y-=dy/2/v.s;clamp()}dirty=true};
+cv.onpointercancel=x=>pts.delete(x.pointerId);
+cv.onpointerup=x=>{const one=pts.size===1;pts.delete(x.pointerId);gap=0;if(!one||moved>9)return;const X=x.clientX,Y=x.clientY,l=label(X,Y),c=find(X,Y);
+if(VW<640&&v.s<.9&&(c||l)){const q=c||l[4];endTour();return fly(q.x,q.cy||q.y,1.7,700)}
+if(c)return show(c,v.s<1.3);
+if(l){area=l[4].a;$('side').hidden=true;$('pick').hidden=true;sel=null;side('list');return fly(l[4].x,l[4].cy,Math.max(v.s,2),700)}
+if(v.s<1.3){endTour();fly((X-VW/2)/v.s+v.x,(Y-VH/2)/v.s+v.y,2,700)}};
+cv.addEventListener('wheel',x=>{x.preventDefault();zoom(Math.exp(-x.deltaY*(x.ctrlKey?.01:.0016)),x.clientX,x.clientY)},{passive:false});
+$('zi').onclick=()=>fly(v.x,v.y,Math.min(5,v.s*1.6),300);$('zo').onclick=()=>fly(v.x,v.y,Math.max(minS(),v.s/1.6),300);
+cv.onkeydown=x=>{const k={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[x.key];if(k){v.x+=k[0]/v.s;v.y+=k[1]/v.s;clamp();dirty=true;x.preventDefault()}else if(x.key==='+'||x.key==='=')zoom(1.3);else if(x.key==='-')zoom(1/1.3)};
+addEventListener('keydown',x=>{if(x.key==='Escape'){sel=null;$('pick').hidden=$('side').hidden=true;dirty=true}});
+addEventListener('resize',fit);
+fit();v.s=minS()*.8;home(1600);requestAnimationFrame(loop);
+Promise.all([...new Set(C.map(c=>c.k))].flatMap(k=>['S','C','N'].map(s=>load(k+s,face(k,s)))).concat(load('roach',ROACH),load('rat',RAT))).then(()=>{ready=true;dirty=true});
+document.fonts?.load('30px Modak').then(()=>dirty=true,()=>{});document.fonts?.load('800 16px "Baloo 2"').then(()=>dirty=true,()=>{});
+}</script></body></html>

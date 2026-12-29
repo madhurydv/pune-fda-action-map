@@ -1,0 +1,28 @@
+f15|Free Press Journal|2026-12-13|https://www.freepressjournal.in/pune/expired-paneer-cockroaches-artificial-colours-fda-suspends-licences-of-15-pune-eateries
+f10|Free Press Journal|2026-12-11|https://www.freepressjournal.in/pune/pune-fda-suspends-licences-of-10-food-establishments-over-cockroach-infestation-hygiene-violations
+f8|Free Press Journal|2026-11-21|https://www.freepressjournal.in/pune/pune-fda-suspends-licences-of-8-eateries-over-serious-food-safety-violations
+bu|Business Upturn|2026-12-25|https://businessupturn.com/lifestyle/food-drinks/is-your-favourite-eatery-on-the-list-maharashtra-fda-suspends-16-food-business-licences/
+etv|ETV Bharat|2026-11-17|https://www.etvbharat.com/en/state/maharashtra-fda-shuts-businesses-of-5-food-outlets-suspends-four-licences-over-norm-violations-enn26111706419
+fvai|Free Press Journal|2026-11-14|https://www.freepressjournal.in/pune/pune-fda-suspends-licences-of-vaishali-rupali-restaurants-on-fc-road-over-food-safety-violations
+f51|Free Press Journal|2026-11-06|https://www.freepressjournal.in/pune/fda-seizes-5199-kg-of-suspected-substandard-food-products-across-pune-pimpri-chinchwad-satara-and-kolhapur
+f28|Free Press Journal|2026-09-27|https://www.freepressjournal.in/pune/pune-fda-seizes-2853-lakh-worth-of-food-stock-7-licences-suspended-banned-tobacco-worth-198-lakh-seized
+fran|Free Press Journal|2026-09-23|https://www.freepressjournal.in/pune/pune-fda-suspends-licences-of-rangla-punjab-manisha-dosa-center-over-safety-violations
+fsai|Free Press Journal|2026-09-11|https://www.freepressjournal.in/pune/koregaon-parks-sairat-biryani-among-3-hotels-facing-fda-action-in-pune-division
+hos|Hospitality Biz India|2026-08-17|https://hospitalitybizindia.com/news-track/fda-suspends-licences-of-16-food-establishments-in-pune-division-over-safety-violations/
+frat|Free Press Journal|2026-12-10|https://www.freepressjournal.in/pune/rats-head-found-in-curry-pune-fda-cancels-hotel-registration-after-customer-complaint
+fms|Free Press Journal|2026-12-05|https://www.freepressjournal.in/pune/pune-fda-suspends-licences-of-9-msrtc-canteens-orders-1-to-shut-immediately
+fpc|Free Press Journal|2026-09-18|https://www.freepressjournal.in/pune/pune-fda-cracks-down-on-14-establishments-suspends-licence-of-new-poona-club
+one|Oneindia|2026-08-24|https://www.oneindia.com/india/tukaram-mundhe-cracks-down-on-food-safety-fda-suspends-5-mca-outlets-over-hygiene-lapses-8185841.html
+m22|Pune Pulse|2026-07-22|https://www.mypunepulse.com/pune-fda-suspends-licences-of-12-hotels-restaurants-and-bakeries-banned-food-worth-%E2%82%B93-48-lakh-seized/
+mbab|Pune Pulse|2026-08-21|https://www.mypunepulse.com/pune-fda-suspends-licences-of-babas-kitchen-ambrosios-and-kfc-storage-unit-food-worth-%E2%82%B919-90-lakh-seized/
+m41|Pune Pulse|2026-09-24|https://www.mypunepulse.com/pune-fda-raids-41-establishments-products-worth-%E2%82%B923-89-lakh-seized-operations-of-10-hotels-and-restaurants-suspended/
+m12|Pune Pulse|2026-08-11|https://www.mypunepulse.com/pune-fda-action-licences-of-12-food-establishments-suspended-over-hygiene-violations-expired-food/
+m16|Pune Pulse|2026-08-14|https://www.mypunepulse.com/pune-simply-south-among-16-restaurants-dairy-and-food-units-face-licence-suspension-after-fda-raid/
+m10|Pune Pulse|2026-07-17|https://www.mypunepulse.com/pune-fda-suspends-licenses-of-10-hotels-restaurants-bakeries-and-dairy-units-in-major-food-safety-crackdown/
+f7|Free Press Journal|2026-07-04|https://www.freepressjournal.in/pune/tukaram-mundhes-crackdown-fda-suspends-7-pune-food-establishments-over-hygiene-violations
+f21|Free Press Journal|2026-07-30|https://www.freepressjournal.in/pune/pune-fda-suspends-licences-of-21-food-establishments-seizes-5065-lakh-worth-of-suspected-adulterated-food
+f76|Free Press Journal|2026-09-16|https://www.freepressjournal.in/pune/pune-fda-cracks-down-on-food-adulteration-during-festive-season-stock-worth-rs7662-lakh-seized
+f961|Free Press Journal|2026-10-15|https://www.freepressjournal.in/pune/pune-fda-seizes-961-crore-worth-of-food-products-8-eatery-licences-suspended
+flon|Free Press Journal|2026-11-19 action|https://www.freepressjournal.in/pune/pune-fda-suspends-licences-of-4-lonavala-hotels-over-food-safety-violations
+m8|Pune Pulse|2026-12-05 inspection|https://mypunepulse.com/pune-fda-crackdown-licences-of-hotel-jagdamba-mankar-dosa-maysa-house-and-5-other-eateries-suspended-over-food-safety-violations/
+p6|Punekar News|2026-11-28 action|https://www.punekarnews.in/pune-wadeshwar-at-westend-mall-among-six-eateries-face-fda-action/
