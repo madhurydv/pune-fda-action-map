@@ -1,6 +1,6 @@
 # Pune FDA action map
 
-**Live site:** https://pune-fda-action-map.vercel.app
+**Live site:** https://pune-fda-map.vercel.app
 
 An illustrated map and searchable list of news reports about Maharashtra FDA action on food businesses in Pune district.
 
